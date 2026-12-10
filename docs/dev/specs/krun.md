@@ -39,6 +39,7 @@ Ramalama offers this as `--oci-runtime krun` (see [Appendix B](#appendix-b-ramal
 - **Platform.** Linux, rootless Podman, one GPU. Docker and rootful Podman are refused by the [Setup Assistant](#setup-assistant).
 - **GPU path.** Venus only. Llama.cpp's API remoting backend is [Future Work](#future-work-api-remoting).
 - **Backends.** Container backends whose `ContainerPolicy.gpu_api` is `vulkan` (see [Eligibility](#eligibility)). Native backends and ROCm container backends are out of scope: Venus carries Vulkan only, and `/dev/kfd` has no virtio equivalent.
+- **Loom.** Out of scope on both counts. `loom:hrx` is a native backend, and `loom-serve` reaches AMD GPUs through HRX's `libamdf`, which uses KFD and DRM. Loom can compile for Vulkan (`--target=spirv:vulkan1.3+bda`, served with `--device=vulkan`), but its published bundles record only `amdgpu://` targets (`strix-halo` and `radeon-r9700` in `loom-fun/ggml-org-Flint-loom`, checked 2026-12-10). It becomes a candidate if a Loom container backend ships with SPIR-V bundles that run on Venus.
 
 ## How krun Runs a Container
 
